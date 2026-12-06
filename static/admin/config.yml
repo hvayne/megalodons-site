@@ -2,7 +2,7 @@
 # GITHUB_REPO below is filled in during setup (see SETUP-GUIDE.md).
 backend:
   name: github
-  repo: GITHUB_USER/megalodons-site
+  repo: hvayne/megalodons-site
   branch: main
   auth_methods: [token]
   commit_messages:
