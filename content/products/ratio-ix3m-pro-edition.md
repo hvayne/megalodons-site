@@ -9,7 +9,7 @@ categories:
   - diving-51
 images:
   - /images/products/1000073557.jpg
-summary: Ratio iX3M Gps edition технический компьютер, имеет функцию GPS, электронный компас,
+summary: Ratio iX3M Gps edition– технический компьютер, имеет функцию GPS, электронный компас
 specs: []
 related: []
 sku: Ratio iX3M Gps edition
