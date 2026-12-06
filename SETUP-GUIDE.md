@@ -91,6 +91,6 @@ It signs in with a GitHub "access token": a long password that only allows editi
 - Press **Save**. The change appears on the site 2–5 minutes later.
 - Every save is kept in GitHub's history, so any mistake can be undone.
 
-**Try it on your Mac first (optional):** in Chrome or Edge, run `python build.py --serve` from this folder (with the venv),
+**Try it on your Mac first (optional):** in Chrome or Edge, run `cd ~/megalodons/web && ../.venv/bin/python build.py --serve`,
 open http://localhost:8000/admin/ and choose **Work with Local Repository**, then pick the `web` folder.
 Changes are written to the files on your Mac; upload them with the "Later uploads" command above.
