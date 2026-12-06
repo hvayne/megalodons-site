@@ -1,0 +1,151 @@
+# Sveltia CMS settings for megalodons.eu (https://sveltiacms.app/docs)
+# GITHUB_REPO below is filled in during setup (see SETUP-GUIDE.md).
+backend:
+  name: github
+  repo: GITHUB_USER/megalodons-site
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Добавлено: {{collection}} «{{slug}}»"
+    update: "Изменено: {{collection}} «{{slug}}»"
+    delete: "Удалено: {{collection}} «{{slug}}»"
+    uploadMedia: "Загружено фото {{path}}"
+    deleteMedia: "Удалено фото {{path}}"
+
+locale: ru
+site_url: https://megalodons.eu
+display_url: https://megalodons.eu
+logo_url: /logo.png
+
+media_folder: static/images/products
+public_folder: /images/products
+
+collections:
+  - name: products
+    label: Товары
+    label_singular: Товар
+    folder: content/products
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    # New products get an address like /p-20261206-143015.html (the title is Russian, so it can't be used directly)
+    slug: "p-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} — {{price}} €"
+    sortable_fields: [title, price, date]
+    view_filters:
+      - { label: "Скрыты с сайта", field: published, pattern: false }
+      - { label: "Нет в наличии", field: in_stock, pattern: false }
+    fields:
+      - { label: "Название", name: title, widget: string }
+      - { label: "Показывать на сайте", name: published, widget: boolean, default: true }
+      - { label: "Цена, €", name: price, widget: number, value_type: float, required: false, hint: "Пусто = «Цена по запросу»" }
+      - { label: "Старая цена, € (зачёркнутая)", name: old_price, widget: number, value_type: float, required: false, hint: "Заполните, чтобы показать скидку. Должна быть больше цены." }
+      - { label: "В наличии", name: in_stock, widget: boolean, default: true }
+      - label: "Категории"
+        name: categories
+        widget: relation
+        collection: categories
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        multiple: true
+        required: false
+      - label: "Фотографии"
+        name: images
+        widget: list
+        hint: "Первое фото — главное. Перетаскивайте, чтобы поменять порядок."
+        required: false
+        field: { label: "Фото", name: image, widget: image }
+      - { label: "Коротко о товаре", name: summary, widget: text, required: false, hint: "1–2 предложения рядом с ценой" }
+      - { label: "Описание", name: body, widget: markdown, required: false }
+      - label: "Характеристики"
+        name: specs
+        widget: list
+        required: false
+        summary: "{{fields.name}}: {{fields.value}}"
+        fields:
+          - { label: "Параметр", name: name, widget: string }
+          - { label: "Значение", name: value, widget: string }
+      - label: "Похожие товары"
+        name: related
+        widget: relation
+        collection: products
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        multiple: true
+        required: false
+      - { label: "Артикул (только для поиска)", name: sku, widget: string, required: false }
+      - { label: "Дата добавления", name: date, widget: datetime, type: date, required: false }
+      - { label: "Заголовок для Google", name: seo_title, widget: string, required: false }
+      - { label: "Описание для Google", name: seo_description, widget: text, required: false }
+
+  - name: categories
+    label: Категории
+    label_singular: Категория
+    folder: content/categories
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    slug: "{{fields.url_key}}"
+    sortable_fields: [title, order]
+    fields:
+      - { label: "Название", name: title, widget: string }
+      - label: "Родительская категория"
+        name: parent
+        widget: relation
+        collection: categories
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        required: false
+      - { label: "Адрес страницы", name: url, widget: string, required: false, hint: "Например /diving-51/novaya.html. Не меняйте у существующих категорий — сломаются ссылки из Google." }
+      - { label: "Имя файла (латиницей)", name: url_key, widget: string, required: false, hint: "Только для новой категории, например novaya" }
+      - { label: "Порядок в меню", name: order, widget: number, value_type: int, default: 0, required: false }
+      - { label: "Показывать в меню", name: in_menu, widget: boolean, default: true }
+      - { label: "Картинка", name: image, widget: image, required: false }
+      - { label: "Описание", name: body, widget: markdown, required: false }
+      - { label: "Заголовок для Google", name: seo_title, widget: string, required: false }
+      - { label: "Описание для Google", name: seo_description, widget: text, required: false }
+
+  - name: pages
+    label: Страницы
+    label_singular: Страница
+    folder: content/pages
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    delete: true
+    slug: "{{fields.url_key}}"
+    fields:
+      - { label: "Заголовок", name: title, widget: string }
+      - { label: "Показывать на сайте", name: published, widget: boolean, default: true }
+      - { label: "Адрес страницы", name: url, widget: string, hint: "Например /dostavka.html" }
+      - { label: "Имя файла (латиницей)", name: url_key, widget: string, required: false, hint: "Только для новой страницы, например dostavka" }
+      - { label: "В верхнем меню", name: in_menu, widget: boolean, default: false }
+      - { label: "В подвале сайта", name: in_footer, widget: boolean, default: true }
+      - { label: "Порядок", name: order, widget: number, value_type: int, default: 300, required: false }
+      - { label: "Текст", name: body, widget: markdown, required: false }
+      - { label: "Описание для Google", name: seo_description, widget: text, required: false }
+
+  - name: settings
+    label: Настройки сайта
+    files:
+      - name: settings
+        label: Основные настройки
+        file: content/settings.yml
+        format: yaml
+        fields:
+          - { label: "Название магазина", name: name, widget: string }
+          - { label: "Заголовок сайта (вкладка браузера, Google)", name: title, widget: string }
+          - { label: "Слоган (крупный текст на главной)", name: tagline, widget: string }
+          - { label: "Описание (под слоганом, для Google)", name: description, widget: text }
+          - { label: "Телефон", name: phone, widget: string }
+          - { label: "Компания (подвал сайта)", name: company, widget: string }
+          - { label: "Фото на главной", name: hero_image, widget: image, required: false, media_folder: /static/images/site, public_folder: /images/site }
+          - { label: "Логотип", name: logo, widget: image, media_folder: /static, public_folder: / }
+          - { label: "Валюта", name: currency, widget: select, options: [EUR], default: EUR }
+          - { label: "Адрес сайта", name: base_url, widget: string }
+          - { label: "Язык", name: locale, widget: hidden, default: ru }
