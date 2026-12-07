@@ -1,17 +1,23 @@
 ---
-title: .Paramina Notus N10-EM OPEN
-sku: аып
+title: Paramina Notus N10-EM OPEN
 published: true
 price: 4200
+old_price: null
 in_stock: true
 categories:
-- compressors
+  - compressors
 images:
-- /images/products/paramina-notus-n10-em-open-1.jpg
-- /images/products/paramina-notus-n10-em-open-2.jpg
+  - /images/products/paramina-notus-n10-em-open-1.jpg
+  - /images/products/paramina-notus-n10-em-open-2.jpg
 summary: .Paramina Notus N10-EM OPEN
-date: '2016-09-02'
+specs: []
+related: []
+sku: аып
+date: 2016-09-02
+seo_title: ''
+seo_description: ''
 ---
+
 компрессор Paramina Notus Open. Компрессор открытого типа с трехфазным двигателем мощностью 380В и системой воздушного охлаждения. Paramina Notus N10-EM/ET обладает высокой производительностью, а вес 97 кг делает его относительно мобильным.
 
 - Максимальное рабочее давление 350 бар
